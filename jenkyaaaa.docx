@@ -1,0 +1,64 @@
+Jenkins......
+
+
+
+step 1: create folder 
+              paste  html,css code 
+
+step 2:go  to folders path cmd
+step 3:type commands 
+            
+             git init
+             git add .
+             git commit -m "first commit"
+
+step 4:go to GitHub 
+             make repository no need for readme 
+
+
+ step 5 :
+                git remote add origin REPOSITORY LINK
+                git branch -M main
+                git push -u origin main
+
+step 6 :
+             open Jenkins (http://localhost:8080)
+             Shreya-3145
+             @Shreya123
+
+    NEW ITEM 
+    enter name 
+     pipeline 
+
+
+pipeline {
+    agent any
+
+    stages {
+        stage('Clone Repo') {
+            steps {
+                // Clone your GitHub repository (main branch)
+                git branch: 'main', url: 'https://github.com/shreya-3145/portfolio.git'
+            }
+        }
+
+        stage('Build') {
+            steps {
+                echo "No build needed for HTML/CSS website"
+            }
+        }
+
+        stage('Deploy') {
+            steps {
+                echo "Deploying website to local folder"
+                
+                // Copy files to local folder; folder will be created automatically
+                bat 'xcopy * C:\\Users\\Public\\PortfolioWebsite\\ /E /Y'          
+            }
+        }
+    }
+}
+
+
+
+    apply/save/build now 

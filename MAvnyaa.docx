@@ -1,0 +1,71 @@
+Step1:
+          create project on deckstop 
+ 
+Step2:
+          inside folder go to path-->cmd 
+
+Step 3: 
+            mkdir src
+           mkdir src\main
+           mkdir src\main\java
+           mkdir src\main\java\com
+           mkdir src\main\java\com\blogapp
+           mkdir src\main\resources
+           mkdir src\main\resources\static
+
+Step 4 : 
+            notepad--> create java file 
+            
+           package com.blogapp;
+
+public class App {
+    public static void main(String[] args) {
+        System.out.println("Blog website running...");
+    }
+}
+
+Step 5: save as App.java inside dockryaa\src\main\java\com\blogapp\
+
+Step 6: make html ,css files inside
+ dockryaa\src\main\resources\static\
+
+Step 7:
+           create pom.xml in main folder file not inside anyone 
+
+
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 
+         http://maven.apache.org/maven-v4_0_0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.blogapp</groupId>
+    <artifactId>dockryaa</artifactId>
+    <version>1.0-SNAPSHOT</version>
+    <packaging>jar</packaging>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.8.0</version>
+                <configuration>
+                    <source>1.8</source>
+                    <target>1.8</target>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>
+
+
+Step 8:
+
+      in cmd --->mvn compile
+                          mvn package
+
+Step  9:
+
+             java -cp target\dockryaa-1.0-SNAPSHOT.jar com.blogapp.App
+

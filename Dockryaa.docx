@@ -1,0 +1,58 @@
+step 1:
+            create folder 
+            add html css files 
+
+Step 2: 
+            go to folder path ->cmd
+
+step 3: 
+            git init
+            git add .
+            git commit -m "Initial commit"
+
+Step 4:
+           Create  git repo 
+
+Step 5:
+          git remote add origin   REPO LINK
+          git branch -M main
+          git push -u origin main     
+          
+Step 6:
+           Create Docker file inside deckstop folder directly 
+
+
+
+         # Use Nginx to serve static website
+FROM nginx:latest
+
+# Remove default Nginx content
+RUN rm -rf /usr/share/nginx/html/*
+
+# Copy your website files
+COPY . /usr/share/nginx/html
+
+# Expose port 80
+EXPOSE 80
+
+# Start Nginx
+CMD ["nginx", "-g", "daemon off;"]
+
+
+
+Start docker --->Windows key → type Docker Desktop → open it
+
+
+Step 7:
+          docker build -t mavnyaa:1.0 .
+
+Step 8: 
+          docker run -d -p 8080:80 mavnyaa:1.0
+
+TO see answer 
+
+open in browser 
+
+http://localhost:8080
+           
+
